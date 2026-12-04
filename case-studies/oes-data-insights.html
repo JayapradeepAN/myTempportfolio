@@ -1007,6 +1007,7 @@
   var links=[].slice.call(document.querySelectorAll('.nav a'));
   function update(){
     var line=window.innerHeight*0.35,cur='';
+    if(window.scrollY<10){links.forEach(function(a){a.classList.remove('active');});return;}
     links.forEach(function(a){var el=document.getElementById(a.getAttribute('href').slice(1));if(el&&el.getBoundingClientRect().top<=line)cur=a.getAttribute('href');});
     links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')===cur);});
   }
