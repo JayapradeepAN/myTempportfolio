@@ -260,7 +260,11 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
   window.addEventListener('scroll',update,{passive:true});
   window.addEventListener('resize',update);
   window.addEventListener('load',update);
+  // Default load: start at the first section (top) unless a section link (#hash) was used
+  if('scrollRestoration' in history) history.scrollRestoration='manual';
+  if(!location.hash){window.scrollTo(0,0);setActive('');}
   update();
+  window.addEventListener('pageshow',function(){if(!location.hash){window.scrollTo(0,0);setActive('');}});
   var brand=document.querySelector('.brand');
   if(brand){brand.addEventListener('click',function(e){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});setActive('');lockUntil=Date.now()+1000;});}
 })();
